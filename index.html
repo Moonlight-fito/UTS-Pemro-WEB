@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Data</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-md rounded-xl w-full max-w-md p-8">
+    <!-- Judul -->
+    <h1 class="text-2xl font-bold text-gray-800 mb-6 text-left">
+     Input Data
+    </h1>
+
+    <form id="dataForm" class="space-y-4">
+      <!-- NAMA LENGKAP -->
+      <div>
+        <label for="nama" class="block text-gray-700 font-medium">NAMA LENGKAP</label>
+        <input type="text" id="nama" name="nama" placeholder="Masukkan nama"
+               class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400">
+      </div>
+
+      <!-- NIM -->
+      <div>
+        <label for="nim" class="block text-gray-700 font-medium">NIM</label>
+        <input type="text" id="nim" name="nim" placeholder="contoh 241110244xxxx"
+               class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400">
+      </div>
+
+      <!-- SEMESTER -->
+      <div>
+        <label for="semester" class="block text-gray-700 font-medium">SEMESTER</label>
+        <input type="number" id="semester" name="semester" placeholder="1-8"
+               class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400">
+      </div>
+
+      <!-- Program Studi -->
+      <div>
+        <label for="prodi" class="block text-gray-700 font-medium">PROGRAM STUDI</label>
+        <select id="prodi" name="prodi" 
+                class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400">
+          <option value="">-- Pilih --</option>
+          <option value="Teknik Informatika">Teknik Informatika</option>
+          <option value="Teknik Sipil">Teknik Sipil</option>
+          <option value="Teknik Mesin">Teknik Mesin</option>
+          <option value="Teknik Geologi">Teknik Geologi</option>
+        </select>
+      </div>
+
+      <!-- EMAIL -->
+      <div>
+        <label for="email" class="block text-gray-700 font-medium">EMAIL</label>
+        <input type="email" id="email" name="email" placeholder="email@example.com"
+               class="w-full mt-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400">
+      </div>
+
+      <!-- Tombol KiriM -->
+      <div class="pt-4">
+        <button type="submit"
+                class="w-full bg-gray-700 text-white font-semibold py-2 rounded-lg hover:bg-gray-800 transition">
+          KIRIM DATA
+        </button>
+      </div>
+    </form>
+
+    <!-- Pesan bawah -->
+    <div id="info" class="mt-6 text-sm text-gray-700 text-left">
+      <p><strong>Isi data mahasiswa dengan benar.</strong></p>
+    </div>
+  </div>
+
+  <script>
+    // array untuk menyimpam data mahasiswa
+    const dataMahasiswa = [];
+
+    const form = document.getElementById("dataForm");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // ambil data dari input form
+      const nama = document.getElementById("nama").value;
+      const nim = document.getElementById("nim").value;
+      const semester = document.getElementById("semester").value;
+      const prodi = document.getElementById("prodi").value;
+      const email = document.getElementById("email").value;
+
+      // buat objek mahasiswq
+      const mahasiswa = { nama, nim, semester, prodi, email };
+
+      // tampilkan di console
+      console.log("Data Mahasiswa Baru:", mahasiswa);
+
+      // simpan ke array
+      dataMahasiswa.push(mahasiswa);
+
+      // reset form
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
